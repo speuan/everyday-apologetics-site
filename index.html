@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; connect-src 'self' https:; img-src 'self' data:; form-action 'none'; base-uri 'none'">
+<title>Everyday Apologetics</title>
+<link rel="stylesheet" href="./style.css">
+<script type="module" src="./app.mjs"></script>
+<body>
+<main>
+  <header><p class="kicker"><span aria-hidden="true">◈</span> EVERYDAY APOLOGETICS</p><h1>Faith, in plain words.</h1><p class="intro">Bring an honest objection. Get a thoughtful Christian response, a short illustration when it helps, and sources you can check.</p></header>
+  <form id="tutor-form" aria-describedby="service">
+    <div class="heading"><label for="question">What’s the objection?</label><small id="count">0 / 1500</small></div>
+    <textarea id="question" maxlength="1500" required placeholder="Why doesn’t God make himself obvious to people who genuinely want to believe?"></textarea>
+    <div class="prompts" aria-label="Example objections">
+      <button class="chip" type="button" data-example="hidden">Why does God seem hidden?</button>
+      <button class="chip" type="button" data-example="tomb">Does an empty tomb prove it?</button>
+      <button class="chip" type="button" data-example="evil">What about animal suffering?</button>
+    </div>
+    <div class="toolbar"><div><label for="mode">Response style</label><select id="mode"><option value="answer">Plain answer</option><option value="say">Words I could say</option><option value="deeper">Go deeper</option></select></div><button id="submit" class="primary">Get a response <span aria-hidden="true">↗</span></button></div>
+    <div id="connection" hidden><label for="access-code">Tutor access code</label><input id="access-code" type="password" autocomplete="off" placeholder="Private access code"><p class="small">Use the tutor code, not an OpenAI API key. The code is not saved by this page.</p></div>
+    <p id="service" class="small" role="status">Checking the tutor connection…</p>
+  </form>
+  <p id="error" class="error" role="alert" hidden></p>
+  <section id="result" class="response" aria-labelledby="answer-heading" aria-live="polite" hidden>
+    <div class="heading"><h2 id="answer-heading">Response</h2><button type="button" id="copy" class="chip">Copy answer</button></div>
+    <p id="badge" class="badge"></p>
+    <div id="answer"></div>
+    <details id="sources" hidden><summary>Sources and further reading</summary><ul id="source-list"></ul></details>
+  </section>
+  <footer>Built to understand, not to win. The tutor draws on a curated set of Christian and critical sources. AI answers can still be mistaken.</footer>
+</main>
+</body></html>
